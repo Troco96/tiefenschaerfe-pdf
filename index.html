@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Die 5 Muster, die dich unbewusst sabotieren — Tiefenschärfe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0b10;
+    --bg2: #111118;
+    --surface: #16161e;
+    --gold: #c8965a;
+    --gold2: #e8b87a;
+    --purple: #7b5ea7;
+    --text: #e8e4de;
+    --muted: #7a7880;
+    --border: rgba(255,255,255,0.07);
+    --radius: 2px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(11,11,16,0.9) 0%, transparent 100%);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-brand {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .nav-tag {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 120px 40px 80px;
+  }
+
+  .hero-bg-num {
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(200px, 35vw, 400px);
+    font-weight: 900;
+    color: rgba(200,150,90,0.04);
+    right: -2%;
+    top: 50%;
+    transform: translateY(-55%);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 32px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 7vw, 80px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+
+  h1 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(16px, 2.2vw, 20px);
+    color: rgba(232,228,222,0.6);
+    font-weight: 300;
+    max-width: 560px;
+    margin: 24px 0 48px;
+    line-height: 1.7;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--gold);
+    color: #0b0b10;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 18px 36px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    transition: background 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--gold2); transform: translateY(-2px); }
+
+  .btn-price {
+    font-size: 22px;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    color: #0b0b10;
+  }
+
+  .hero-assurance {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* ─── MOCKUP STRIP ─── */
+  .mockup-strip {
+    padding: 60px 40px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+
+  .mockup-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    width: min(500px, 90vw);
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(200,150,90,0.15);
+  }
+
+  .mockup-inner {
+    text-align: center;
+    padding: 40px;
+  }
+
+  .mockup-eyebrow {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .mockup-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 5vw, 44px);
+    font-weight: 900;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .mockup-title em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .mockup-line {
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+    margin: 20px auto;
+  }
+
+  .mockup-pages {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .mockup-corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: var(--gold);
+    border-style: solid;
+  }
+
+  .mockup-corner.tl { top: 16px; left: 16px; border-width: 1px 0 0 1px; }
+  .mockup-corner.tr { top: 16px; right: 16px; border-width: 1px 1px 0 0; }
+  .mockup-corner.bl { bottom: 16px; left: 16px; border-width: 0 0 1px 1px; }
+  .mockup-corner.br { bottom: 16px; right: 16px; border-width: 0 1px 1px 0; }
+
+  /* ─── PROOF / PAIN ─── */
+  .section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4.5vw, 48px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #ffffff;
+    margin-bottom: 24px;
+  }
+
+  h2 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .lead {
+    font-size: 18px;
+    color: rgba(232,228,222,0.7);
+    line-height: 1.75;
+    margin-bottom: 20px;
+    max-width: 640px;
+  }
+
+  /* ─── PATTERNS LIST ─── */
+  .patterns-grid {
+    display: grid;
+    gap: 1px;
+    background: var(--border);
+    margin: 60px 0;
+  }
+
+  .pattern-item {
+    background: var(--bg2);
+    padding: 32px 36px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    transition: background 0.2s;
+    cursor: default;
+  }
+
+  .pattern-item:hover { background: var(--surface); }
+
+  .pattern-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: rgba(200,150,90,0.25);
+    line-height: 1;
+    min-width: 48px;
+    padding-top: 4px;
+  }
+
+  .pattern-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+  }
+
+  .pattern-content .pattern-tag {
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .pattern-content p {
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ─── PULL QUOTE ─── */
+  .pull-section {
+    border-left: 2px solid var(--gold);
+    padding: 24px 32px;
+    margin: 48px 0;
+    background: rgba(200,150,90,0.04);
+  }
+
+  .pull-section blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-style: italic;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.55;
+  }
+
+  /* ─── WHAT YOU GET ─── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    margin-top: 40px;
+  }
+
+  .feature-box {
+    background: var(--surface);
+    padding: 28px 24px;
+  }
+
+  .feature-icon {
+    font-size: 24px;
+    margin-bottom: 14px;
+  }
+
+  .feature-box h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .feature-box p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ─── CTA SECTION ─── */
+  .cta-section {
+    background: linear-gradient(135deg, #16161e 0%, #1a1428 100%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(123,94,167,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .price-block {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 32px 0;
+    position: relative;
+  }
+
+  .price-label {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: white;
+    line-height: 1;
+  }
+
+  .price-currency {
+    font-size: 28px;
+    vertical-align: super;
+    color: var(--gold);
+  }
+
+  .price-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .cta-section .btn-primary {
+    font-size: 15px;
+    padding: 20px 48px;
+    margin: 0 auto;
+  }
+
+  .trust-row {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .trust-dot {
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  /* ─── AXRIUM TEASER ─── */
+  .axrium-teaser {
+    padding: 80px 40px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .axrium-badge {
+    display: inline-block;
+    border: 1px solid rgba(200,150,90,0.4);
+    padding: 10px 20px;
+    margin-bottom: 24px;
+  }
+
+  .axrium-badge-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .axrium-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 3px;
+    margin-top: 2px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 32px 40px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-brand {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .footer-handle {
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-inner > * {
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-tag    { animation-delay: 0.1s; }
+  h1           { animation-delay: 0.25s; }
+  .hero-subtitle { animation-delay: 0.4s; }
+  .hero-cta-group { animation-delay: 0.55s; }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+    margin: 32px 0;
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 600px) {
+    nav { padding: 16px 20px; }
+    .hero { padding: 100px 20px 60px; }
+    .section { padding: 60px 20px; }
+    .cta-section { padding: 60px 20px; }
+    .axrium-teaser { padding: 60px 20px; }
+    footer { padding: 24px 20px; }
+    .pattern-item { padding: 24px 20px; }
+    .hero-cta-group { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Tiefenschärfe</div>
+  <div class="nav-tag">@tiefenschaerfe.mind</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-num">5</div>
+  <div class="hero-inner">
+    <div class="hero-tag">Psychologie · Selbsterkenntnis · PDF-Guide</div>
+    <h1>
+      Die 5 Muster,<br>
+      die dich <em>unbewusst</em><br>
+      sabotieren
+    </h1>
+    <p class="hero-subtitle">
+      Du weißt, was du tun solltest. Und tust es trotzdem nicht. Das liegt nicht an fehlendem Willen — sondern an psychologischen Programmen, die tiefer sitzen als jede Motivation.
+    </p>
+    <div class="hero-cta-group">
+      <a href="https://beatboxer51.gumroad.com/l/vhdrq" class="btn-primary" target="_blank" rel="noopener">
+        <span>Jetzt herunterladen</span>
+        <span class="btn-price">€27</span>
+      </a>
+      <span class="hero-assurance">Sofortiger Download · PDF · 9 Seiten</span>
+    </div>
+  </div>
+</section>
+
+<!-- MOCKUP -->
+<div class="mockup-strip">
+  <div class="mockup-card">
+    <div class="mockup-corner tl"></div>
+    <div class="mockup-corner tr"></div>
+    <div class="mockup-corner bl"></div>
+    <div class="mockup-corner br"></div>
+    <div class="mockup-inner">
+      <div class="mockup-eyebrow">Tiefenschärfe</div>
+      <div class="mockup-title">Die 5 Muster,<br>die dich <em>unbewusst</em><br>sabotieren</div>
+      <div class="mockup-line"></div>
+      <div class="mockup-pages">9 Seiten · Sofort verfügbar</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAIN SECTION -->
+<section class="section">
+  <div class="section-eyebrow">Das Problem</div>
+  <h2>Du kennst das Gefühl.<br><em>Jeder kennt es.</em></h2>
+  <p class="lead">
+    Du nimmst dir etwas vor. Du weißt genau, was du tun musst. Und trotzdem passiert es wieder nicht. Du verschiebst, sabotierst, wiederholst die gleichen Muster — und fragst dich irgendwann, was mit dir nicht stimmt.
+  </p>
+  <p class="lead">
+    Die Antwort: Nichts stimmt nicht mit dir. Aber in dir arbeiten psychologische Muster, die du nicht siehst — und die deshalb so mächtig sind.
+  </p>
+
+  <div class="pull-section">
+    <blockquote>„Das Problem ist nicht, dass du weißt, was zu tun ist. Das Problem ist, dass ein Teil von dir gute Gründe hat, es nicht zu tun."</blockquote>
+  </div>
+</section>
+
+<!-- PATTERNS -->
+<section class="section" style="padding-top:0">
+  <div class="section-eyebrow">Was du lernst</div>
+  <h2>5 Muster. <em>Klarer Spiegel.</em></h2>
+
+  <div class="patterns-grid">
+    <div class="pattern-item">
+      <div class="pattern-num">01</div>
+      <div class="pattern-content">
+        <div class="pattern-tag">Aufschub-Muster</div>
+        <h3>Prokrastination als Schutzreaktion</h3>
+        <p>Solange du nicht anfängst, kannst du nicht scheitern. Aufschub schützt dein Selbstbild — aber kostet dich dein Leben.</p>
+      </div>
+    </div>
+    <div class="pattern-item">
+      <div class="pattern-num">02</div>
+      <div class="pattern-content">
+        <div class="pattern-tag">Bewährungs-Muster</div>
+        <h3>Immer mehr beweisen müssen</h3>
+        <p>Du erreichst Ziele und kannst sie nicht genießen. Kein Erfolg reicht, weil du nicht Leistung suchst — sondern Zugehörigkeit.</p>
+      </div>
+    </div>
+    <div class="pattern-item">
+      <div class="pattern-num">03</div>
+      <div class="pattern-content">
+        <div class="pattern-tag">Kontroll-Muster</div>
+        <h3>Loslassen fühlt sich wie Scheitern an</h3>
+        <p>Du übernimmst alles, vertraust niemandem — und weißt nicht, warum du so erschöpft bist. Kontrolle ist für dein Nervensystem Sicherheit.</p>
+      </div>
+    </div>
+    <div class="pattern-item">
+      <div class="pattern-num">04</div>
+      <div class="pattern-content">
+        <div class="pattern-tag">Scham-Muster</div>
+        <h3>Du bist das Problem — nicht das Verhalten</h3>
+        <p>Schuld sagt: Ich habe falsch gehandelt. Scham sagt: Ich bin falsch. Das unsichtbarste Muster — und oft das mächtigste.</p>
+      </div>
+    </div>
+    <div class="pattern-item">
+      <div class="pattern-num">05</div>
+      <div class="pattern-content">
+        <div class="pattern-tag">Wiederholungs-Muster</div>
+        <h3>Du wählst, was du kennst</h3>
+        <p>Du landest immer wieder in denselben Situationen. Weil das Gehirn kein Glück sucht — es sucht das Vertraute. Auch wenn es schmerzt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="section" style="padding-top:0">
+  <div class="section-eyebrow">Was du bekommst</div>
+  <h2>Kein Motivations-Content.<br><em>Echte Arbeit.</em></h2>
+  <p class="lead">Jedes Muster wird erklärt, erkennbar gemacht — und mit Reflexionsfragen vertieft, die wirklich treffen.</p>
+
+  <div class="features-grid">
+    <div class="feature-box">
+      <div class="feature-icon">🧠</div>
+      <h4>5 Tiefenanalysen</h4>
+      <p>Jedes Muster mit psychologischer Erklärung — wo es herkommt und warum es so hartnäckig ist.</p>
+    </div>
+    <div class="feature-box">
+      <div class="feature-icon">🔍</div>
+      <h4>Erkennungsmerkmale</h4>
+      <p>Konkrete Signale, an denen du erkennst, ob dieses Muster in dir aktiv ist.</p>
+    </div>
+    <div class="feature-box">
+      <div class="feature-icon">✦</div>
+      <h4>Reflexionsfragen</h4>
+      <p>3 gezielte Fragen pro Muster — designed, um wirklich etwas aufzudecken.</p>
+    </div>
+    <div class="feature-box">
+      <div class="feature-icon">📄</div>
+      <h4>Premium Design</h4>
+      <p>9 Seiten, hochwertig gestaltet. Kein 08/15-PDF — sondern eines, das du auch ausdruck möchtest.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section" id="kaufen">
+  <div class="section-eyebrow" style="color:var(--gold)">Sofort herunterladen</div>
+  <h2 style="margin-bottom:0">Erkenne deine Muster.<br><em>Heute.</em></h2>
+  <div class="price-block">
+    <div class="price-label">Einmaliger Kauf · Sofort verfügbar</div>
+    <div class="price-amount"><span class="price-currency">€</span>27</div>
+    <div class="price-note">Einmaliger Download. Kein Abo.</div>
+  </div>
+  <a href="https://beatboxer51.gumroad.com/l/vhdrq" class="btn-primary" target="_blank" rel="noopener">
+    Jetzt für €27 herunterladen →
+  </a>
+  <div class="trust-row">
+    <div class="trust-item"><span class="trust-dot"></span> Sofortige Lieferung per E-Mail</div>
+    <div class="trust-item"><span class="trust-dot"></span> PDF · Funktioniert auf allen Geräten</div>
+    <div class="trust-item"><span class="trust-dot"></span> Sicherer Kauf über Gumroad</div>
+  </div>
+</div>
+
+<!-- AXRIUM TEASER -->
+<section class="axrium-teaser">
+  <div class="section-eyebrow">Das vollständige System</div>
+  <div class="axrium-badge">
+    <div class="axrium-badge-label">Demnächst</div>
+    <div class="axrium-name">AXRIUM</div>
+  </div>
+  <h2>Bereit für die <em>Tiefe?</em></h2>
+  <p class="lead">
+    Dieser Guide ist der Einstieg. AXRIUM ist das vollständige Psychologie-Kit — ein physisches Kartenset, Workbook und Poster, das dich Schritt für Schritt durch deine unbewussten Muster führt. Nicht theoretisch. Sondern durch direkte, geführte Selbstarbeit.
+  </p>
+  <div class="divider"></div>
+  <p class="lead" style="font-size:16px; color: var(--muted);">
+    Trage dich in die Warteliste ein und sei als Erster dabei, wenn AXRIUM launched.
+  </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Tiefenschärfe · Psychologie im Alltag</div>
+  <a href="https://instagram.com/tiefenschaerfe.mind" class="footer-handle" target="_blank" rel="noopener">@tiefenschaerfe.mind</a>
+</footer>
+
+<!-- SCROLL REVEAL -->
+<script>
+const els = document.querySelectorAll('.pattern-item, .feature-box, .pull-section, .axrium-teaser h2, .axrium-teaser .lead, .axrium-badge');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+els.forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
